@@ -57,15 +57,14 @@ aws --version
 
 Pin a reviewed version rather than dynamically installing an unknown latest release:
 
-CONFTEST_VERSION="<APPROVED_CONFTEST_VERSION>"
+CONFTEST_VERSION="0.45.0"
 
-curl -L \
-  "https://github.com/open-policy-agent/conftest/releases/download/v${CONFTEST_VERSION}/conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz" \
-  -o /tmp/conftest.tar.gz
+curl -L "https://github.com/open-policy-agent/conftest/releases/download/v${CONFTEST_VERSION}/conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz" -o /tmp/conftest.tar.gz
 
 sudo tar -xzf /tmp/conftest.tar.gz -C /usr/local/bin conftest
 
 conftest --version
+
 
 ****Install Trivy****
 
