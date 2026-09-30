@@ -69,7 +69,21 @@ conftest --version
 ****Install Trivy****
 
 Use Aqua Security’s supported installation method for your OS, then verify:
+# Update package list
+sudo apt update
 
+# Install prerequisites
+sudo apt install wget apt-transport-https gnupg lsb-release -y
+
+# Add Aqua Security’s official Trivy repo
+wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | sudo apt-key add -
+echo "deb https://aquasecurity.github.io/trivy-repo/deb $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/trivy.list
+
+# Update again and install Trivy
+sudo apt update
+sudo apt install trivy -y
+
+Verify -
 trivy --version
 
 ****Verify Jenkins can use everything****
